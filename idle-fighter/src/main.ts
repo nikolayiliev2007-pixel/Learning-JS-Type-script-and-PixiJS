@@ -55,9 +55,17 @@ window.addEventListener("keyup", (event) => {
         keyState[directionKey] = false;
     }
 });
+
+//Setting positions
+world.position.set(app.screen.width / 2, app.screen.height / 2);
+player.position.set(app.screen.width / 2 - player.width / 2, app.screen.height / 2 - player.height / 2);
+
+
 app.ticker.add((ticker) => {
     const dt = ticker.deltaMS / 1000;
     player.updatePlayerPosition(dt, keyState);
+    world.x = app.screen.width / 2 - player.x - player.width / 2;
+    world.y = app.screen.height / 2 - player.y - player.height / 2;
 });
 
 
