@@ -2,6 +2,7 @@ import "./style.css";
 import {Application} from "pixi.js";
 import {world} from "./world/world";
 import {Player} from "./world/player/player";
+import {Background} from "./world/background/background";
 
 // Create a new application
 const app = new Application();
@@ -15,6 +16,14 @@ document.body.appendChild(app.canvas);
 
 //Container
 app.stage.addChild(world);
+
+//Background
+const background = new Background();
+background.createBackground();
+world.addChild(background);
+const offsetX = background.width / 2;
+const offsetY = background.height / 2;
+background.position.set(-offsetX, -offsetY);
 
 //Player
 const player = new Player();
@@ -67,6 +76,5 @@ app.ticker.add((ticker) => {
     world.x = app.screen.width / 2 - player.x;
     world.y = app.screen.height / 2 - player.y;
 });
-
 
 
