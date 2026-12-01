@@ -1,4 +1,4 @@
 import {Container} from 'pixi.js';
 
-const container = new Container();
-export {container};
+const world = new Container();
+export {world};

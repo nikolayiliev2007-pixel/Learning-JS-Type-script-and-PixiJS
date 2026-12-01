@@ -1,7 +1,7 @@
 import "./style.css";
 import {Application} from "pixi.js";
-import {container} from "./world/world";
-import {player, updatePlayerPosition} from "./world/player/player";
+import {world} from "./world/world";
+import {Player} from "./world/player/player";
 
 // Create a new application
 const app = new Application();
@@ -13,8 +13,12 @@ await app.init({
 });
 document.body.appendChild(app.canvas);
 
+//Container
+app.stage.addChild(world);
+
 //Player
-app.stage.addChild(player);
+const player = new Player();
+world.addChild(player);
 
 //Movement
 type DirectionKey = "rightKey" | "leftKey" | "upKey" | "downKey";
@@ -53,9 +57,8 @@ window.addEventListener("keyup", (event) => {
 });
 app.ticker.add((ticker) => {
     const dt = ticker.deltaMS / 1000;
-    updatePlayerPosition(dt, keyState);
+    player.updatePlayerPosition(dt, keyState);
 });
 
 
 
-app.stage.addChild(container);
