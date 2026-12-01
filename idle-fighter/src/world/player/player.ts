@@ -1,8 +1,6 @@
 import {Graphics} from "pixi.js";
 
 
-export const player = new Graphics();
-
 export class Player extends Graphics {
     constructor() {
         super();
