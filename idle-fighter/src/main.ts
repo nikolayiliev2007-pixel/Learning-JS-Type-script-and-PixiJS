@@ -3,6 +3,10 @@ import {Application} from "pixi.js";
 import {world} from "./world/world";
 import {Player} from "./world/player/player";
 import {Background} from "./world/background/background";
+import {Assets} from "pixi.js";
+
+const texture = await Assets.load("/assets/Pink_Monster_Attack1_4.png");console.log(texture);
+
 
 // Create a new application
 const app = new Application();
@@ -28,6 +32,12 @@ background.position.set(-offsetX, -offsetY);
 //Player
 const player = new Player();
 world.addChild(player);
+
+
+
+
+
+
 
 //Movement
 type DirectionKey = "rightKey" | "leftKey" | "upKey" | "downKey";
