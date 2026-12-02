@@ -1,11 +1,9 @@
 import "./style.css";
-import {Application} from "pixi.js";
+import {Application, Assets, type Texture} from "pixi.js";
 import {world} from "./world/world";
 import {Player} from "./world/player/player";
 import {Background} from "./world/background/background";
-import {Assets} from "pixi.js";
 
-const texture = await Assets.load("/assets/Pink_Monster_Attack1_4.png");console.log(texture);
 
 
 // Create a new application
@@ -30,11 +28,11 @@ const offsetY = background.height / 2;
 background.position.set(-offsetX, -offsetY);
 
 //Player
-const player = new Player();
+const texture = await Assets.load<Texture>(
+    "/assets/player/Pink_Monster/Pink_Monster_Run_6.png"
+);
+const player = new Player(texture);
 world.addChild(player);
-
-
-
 
 
 

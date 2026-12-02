@@ -1,13 +1,23 @@
-import {Graphics} from "pixi.js";
+import {Container, Rectangle, Sprite, Texture, TextureStyle} from "pixi.js";
+
+TextureStyle.defaultOptions.scaleMode = "nearest";
 
 
-export class Player extends Graphics {
-    constructor() {
+
+export class Player extends Container {
+    constructor(texture: Texture) {
         super();
-        this.rect(0, 0, 32, 32);
-        this.fill(0x3498db);
+
+        const frame = new Texture({
+            source: texture.source,
+            frame: new Rectangle(0, 0, texture.height, texture.height)
+        });
+        const playerSprite = new Sprite(frame);
+        playerSprite.scale.set(1.5);
+        this.addChild(playerSprite);
     }
 
+    //movement
     private readonly playerSpeedVector = 150;
 
     updatePlayerPosition(dt: number,keyState: Record<string, boolean>) {
