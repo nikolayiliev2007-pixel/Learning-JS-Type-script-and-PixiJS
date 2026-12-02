@@ -1,9 +1,11 @@
-import {Container, Rectangle, Sprite, Texture, AnimatedSprite} from "pixi.js";
+import {Container, Rectangle, Texture, AnimatedSprite} from "pixi.js";
+
+
+
 
 export class Player extends Container {
     constructor(texture: Texture) {
         super();
-
 
         const textureHeight = texture.height;
         const frames: Texture[] = [];
