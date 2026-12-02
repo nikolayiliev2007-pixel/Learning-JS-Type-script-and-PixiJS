@@ -1,20 +1,29 @@
-import {Container, Rectangle, Sprite, Texture, TextureStyle} from "pixi.js";
-
-TextureStyle.defaultOptions.scaleMode = "nearest";
-
-
+import {Container, Rectangle, Sprite, Texture, AnimatedSprite} from "pixi.js";
 
 export class Player extends Container {
     constructor(texture: Texture) {
         super();
 
-        const frame = new Texture({
+
+        const textureHeight = texture.height;
+        const frames: Texture[] = [];
+        for (let i = 0; i < 6; i++)
+        {
+            const frame = new Texture({
             source: texture.source,
-            frame: new Rectangle(0, 0, texture.height, texture.height)
-        });
-        const playerSprite = new Sprite(frame);
-        playerSprite.scale.set(1.5);
-        this.addChild(playerSprite);
+            frame: new Rectangle(i * textureHeight, 0, textureHeight, textureHeight)
+            });
+            frames.push(frame);
+        }
+
+        const animation = new AnimatedSprite(frames);
+        animation.scale.set(1.5);
+        animation.anchor.set(0.5, 0.5);
+        this.addChild(animation);
+
+        animation.animationSpeed = 0.15;
+        this.addChild(animation);
+        animation.play();
     }
 
     //movement
@@ -36,9 +45,6 @@ export class Player extends Container {
         }
         this.x += moveX * this.playerSpeedVector * dt;
         this.y += moveY * this.playerSpeedVector * dt;
-
-        moveX = 0;
-        moveY = 0;
     }
 
 }

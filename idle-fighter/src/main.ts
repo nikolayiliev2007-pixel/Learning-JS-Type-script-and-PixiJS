@@ -1,9 +1,11 @@
 import "./style.css";
-import {Application, Assets, type Texture} from "pixi.js";
+import {Application, Assets, type Texture, TextureStyle} from "pixi.js";
 import {world} from "./world/world";
 import {Player} from "./world/player/player";
 import {Background} from "./world/background/background";
+import {keyState, arrowKeyMap} from "./world/player/input";
 
+TextureStyle.defaultOptions.scaleMode = "nearest";
 
 
 // Create a new application
@@ -15,6 +17,8 @@ await app.init({
     background: 0x183828
 });
 document.body.appendChild(app.canvas);
+
+
 
 //Container
 app.stage.addChild(world);
@@ -34,30 +38,6 @@ const texture = await Assets.load<Texture>(
 const player = new Player(texture);
 world.addChild(player);
 
-
-
-
-//Movement
-type DirectionKey = "rightKey" | "leftKey" | "upKey" | "downKey";
-
-export const keyState: Record<DirectionKey, boolean> = {
-    rightKey: false,
-    leftKey: false,
-    upKey: false,
-    downKey: false
-};
-
-
-const arrowKeyMap: Record<string, DirectionKey> = {
-    ArrowRight: "rightKey",
-    ArrowLeft: "leftKey",
-    ArrowUp: "upKey",
-    ArrowDown: "downKey",
-    KeyD: "rightKey",
-    KeyA: "leftKey",
-    KeyW: "upKey",
-    KeyS: "downKey"
-};
 
 window.addEventListener("keydown", (event) => {
     const directionKey = arrowKeyMap[event.code];
