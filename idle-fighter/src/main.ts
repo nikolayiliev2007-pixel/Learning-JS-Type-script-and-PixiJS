@@ -32,10 +32,13 @@ const offsetY = background.height / 2;
 background.position.set(-offsetX, -offsetY);
 
 //Player
-const texture = await Assets.load<Texture>(
+const textureRun = await Assets.load<Texture>(
     "/assets/player/Pink_Monster/Pink_Monster_Run_6.png"
 );
-const player = new Player(texture);
+const textureIdle = await Assets.load<Texture>(
+    "/assets/player/Pink_Monster/Pink_Monster_Idle_4.png"
+);
+const player = new Player(textureRun, textureIdle);
 world.addChild(player);
 
 
@@ -43,6 +46,7 @@ window.addEventListener("keydown", (event) => {
     const directionKey = arrowKeyMap[event.code];
     if (directionKey) {
         keyState[directionKey] = true;
+        player.runAnimation();
     }
 });
 
@@ -50,6 +54,7 @@ window.addEventListener("keyup", (event) => {
     const directionKey = arrowKeyMap[event.code];
     if (directionKey) {
         keyState[directionKey] = false;
+        player.idleAnimation();
     }
 });
 

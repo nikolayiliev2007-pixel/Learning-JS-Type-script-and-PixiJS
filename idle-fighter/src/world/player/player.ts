@@ -1,31 +1,44 @@
-import {Container, Rectangle, Texture, AnimatedSprite} from "pixi.js";
+import {Container, Texture, AnimatedSprite} from "pixi.js";
+import { playerAnimation } from "./playerAnimation";
 
 
 
 
 export class Player extends Container {
-    constructor(texture: Texture) {
+
+    //Animations
+    private animationRun: AnimatedSprite;
+    private animationIdle: AnimatedSprite;
+    constructor(textureRun: Texture, textureIdle: Texture) {
         super();
+        this.animationRun = playerAnimation(textureRun, 6);
+        this.animationIdle = playerAnimation(textureIdle, 4);
+        
+        this.addChild(this.animationRun);
+        this.addChild(this.animationIdle);
 
-        const textureHeight = texture.height;
-        const frames: Texture[] = [];
-        for (let i = 0; i < 6; i++)
-        {
-            const frame = new Texture({
-            source: texture.source,
-            frame: new Rectangle(i * textureHeight, 0, textureHeight, textureHeight)
-            });
-            frames.push(frame);
-        }
 
-        const animation = new AnimatedSprite(frames);
-        animation.scale.set(1.5);
-        animation.anchor.set(0.5, 0.5);
-        this.addChild(animation);
+        this.animationRun.animationSpeed = 0.15;
+        this.animationIdle.animationSpeed = 0.15;
+        this.addChild(this.animationRun);
+        this.addChild(this.animationIdle);
 
-        animation.animationSpeed = 0.15;
-        this.addChild(animation);
-        animation.play();
+        this.animationIdle.play();
+        this.animationRun.visible = false;
+        this.animationIdle.visible = true;
+
+    }
+    runAnimation() {
+        this.animationRun.visible = true;
+        this.animationIdle.visible = false;
+        this.animationRun.play();
+        this.animationIdle.stop();
+    }
+    idleAnimation() {
+        this.animationRun.visible = false;
+        this.animationIdle.visible = true;
+        this.animationRun.stop();
+        this.animationIdle.play();
     }
 
     //movement
