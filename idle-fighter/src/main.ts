@@ -46,7 +46,6 @@ window.addEventListener("keydown", (event) => {
     const directionKey = arrowKeyMap[event.code];
     if (directionKey) {
         keyState[directionKey] = true;
-        player.runAnimation();
     }
 });
 
@@ -54,7 +53,7 @@ window.addEventListener("keyup", (event) => {
     const directionKey = arrowKeyMap[event.code];
     if (directionKey) {
         keyState[directionKey] = false;
-        player.idleAnimation();
+
     }
 });
 
