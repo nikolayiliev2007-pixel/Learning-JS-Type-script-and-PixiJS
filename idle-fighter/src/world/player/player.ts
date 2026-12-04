@@ -14,14 +14,10 @@ export class Player extends Container {
         this.animationRun = playerAnimation(textureRun, 6);
         this.animationIdle = playerAnimation(textureIdle, 4);
         
+        
         this.addChild(this.animationRun);
         this.addChild(this.animationIdle);
-
-
-        this.animationRun.animationSpeed = 0.15;
-        this.animationIdle.animationSpeed = 0.15;
-        this.addChild(this.animationRun);
-        this.addChild(this.animationIdle);
+        this.animationRun.animationSpeed += 0.05;
 
         this.animationIdle.play();
         this.animationRun.visible = false;
@@ -60,6 +56,14 @@ export class Player extends Container {
         }
         this.x += moveX * this.playerSpeedVector * dt;
         this.y += moveY * this.playerSpeedVector * dt;
+
+        this.animationRun.scale.x = moveX < 0 ? -1.5 : 1.5;
+        this.animationIdle.scale.x = moveX < 0 ? -1.5 : 1.5;
+        if (length > 0) {
+            this.runAnimation();
+        } else {
+            this.idleAnimation();
+        }
     }
 
 }
