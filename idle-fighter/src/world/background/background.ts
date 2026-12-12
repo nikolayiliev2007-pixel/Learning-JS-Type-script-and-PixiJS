@@ -1,24 +1,33 @@
-import {Graphics} from "pixi.js";
+import {Container, Sprite, Texture, TextureStyle} from "pixi.js";
 
-export class Background extends Graphics {
-    constructor() {
+TextureStyle.defaultOptions.scaleMode = "nearest";
+
+export class Background extends Container {
+
+    private tileSize = 64;
+    private readonly textures: Texture[];
+    constructor(_textures: Texture[]) {
         super();
+        this.textures = _textures;
     }
-
-    private tileSize = 100;
-    private numTilesPerRow = 20;
-    private numTilesPerColumn = 20;
+    
 
     createBackground()
     {
-        for (let i = 0; i < this.numTilesPerRow; i ++) {
-            for (let j = 0; j < this.numTilesPerColumn; j ++) {
-                let isDark = (i + j) % 2 === 0;
-                const color = isDark ? 0x27ae60 : 0x2ecc71;
-                this.rect( i * this.tileSize, j * this.tileSize, this.tileSize, this.tileSize);
-                this.fill(color);
+        const rows = 10;
+        const cols = 10;
+        const scaleFactor = 4;
+        this.tileSize *= scaleFactor;
+        
+        for (let row = -rows; row < rows; row++) {
+            for (let col = -cols; col < cols; col++) {
+                const textureIndex = Math.floor(Math.random() * this.textures.length);
+                const sprite = new Sprite(this.textures[textureIndex]);
+                sprite.scale.set(scaleFactor);
+                sprite.x = col * this.tileSize;
+                sprite.y = row * this.tileSize;
+                this.addChild(sprite);
             }
         }
-        return this;
     }
 }

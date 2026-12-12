@@ -24,12 +24,20 @@ document.body.appendChild(app.canvas);
 app.stage.addChild(world);
 
 //Background
-const background = new Background();
+const texture1 = await Assets.load<Texture>(
+    "/assets/background/Ground/ground1.png"
+);
+const texture2 = await Assets.load<Texture>(
+    "/assets/background/Ground/ground2.png"
+);
+const texture3 = await Assets.load<Texture>(
+    "/assets/background/Ground/ground3.png"
+);
+
+const background = new Background([texture1, texture2, texture3]);
 background.createBackground();
 world.addChild(background);
-const offsetX = background.width / 2;
-const offsetY = background.height / 2;
-background.position.set(-offsetX, -offsetY);
+background.position.set(0, 0);
 
 //Player
 const textureRun = await Assets.load<Texture>(
