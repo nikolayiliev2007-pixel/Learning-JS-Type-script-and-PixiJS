@@ -3,31 +3,31 @@ import {Container, Sprite, Texture, TextureStyle} from "pixi.js";
 TextureStyle.defaultOptions.scaleMode = "nearest";
 
 export class Background extends Container {
+    private decorations: Texture[];
 
-    private tileSize = 64;
-    private readonly textures: Texture[];
-    constructor(_textures: Texture[]) {
+    constructor(_decorations: Texture[], ) {
         super();
-        this.textures = _textures;
+       
+        this.decorations = _decorations;
+
     }
     
 
-    createBackground()
-    {
-        const rows = 10;
-        const cols = 10;
-        const scaleFactor = 4;
-        this.tileSize *= scaleFactor;
-        
-        for (let row = -rows; row < rows; row++) {
-            for (let col = -cols; col < cols; col++) {
-                const textureIndex = Math.floor(Math.random() * this.textures.length);
-                const sprite = new Sprite(this.textures[textureIndex]);
-                sprite.scale.set(scaleFactor);
-                sprite.x = col * this.tileSize;
-                sprite.y = row * this.tileSize;
+    decorationSpawner()
+    {   
+       
+        const numberOfDecorations = Math.floor(Math.random() * 10) + 5; // Random number between 5 and 15
+        for (let i = 0; i < numberOfDecorations; i++) {
+            const textureIndex = Math.floor(Math.random() * this.decorations.length);
+            const sprite = new Sprite(this.decorations[textureIndex]);
+            sprite.x = Math.floor(Math.random() * (1000- sprite.width));
+            sprite.y = Math.floor(Math.random() * (600 - sprite.height));
+
+            if (Math.hypot(sprite.x, sprite.y) > 150) {
                 this.addChild(sprite);
             }
+            
         }
+        
     }
 }

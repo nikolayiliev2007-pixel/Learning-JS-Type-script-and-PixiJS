@@ -14,7 +14,7 @@ export {app};
 await app.init({
     height: 540,
     width: 960,
-    background: 0x183828
+    background: 0x393B3A
 });
 document.body.appendChild(app.canvas);
 
@@ -24,18 +24,13 @@ document.body.appendChild(app.canvas);
 app.stage.addChild(world);
 
 //Background
-const texture1 = await Assets.load<Texture>(
-    "/assets/background/Ground/ground1.png"
-);
-const texture2 = await Assets.load<Texture>(
-    "/assets/background/Ground/ground2.png"
-);
-const texture3 = await Assets.load<Texture>(
-    "/assets/background/Ground/ground3.png"
-);
-
-const background = new Background([texture1, texture2, texture3]);
-background.createBackground();
+const backgroundDecorations: Texture[] = await Promise.all([
+    Assets.load<Texture>("/assets/background/Ground/detail1.png"),
+    Assets.load<Texture>("/assets/background/Ground/detail2.png"),
+    Assets.load<Texture>("/assets/background/Ground/detail3.png"),
+]);
+const background = new Background(backgroundDecorations);
+background.decorationSpawner();
 world.addChild(background);
 background.position.set(0, 0);
 
@@ -76,5 +71,3 @@ app.ticker.add((ticker) => {
     world.x = app.screen.width / 2 - player.x;
     world.y = app.screen.height / 2 - player.y;
 });
-
-
